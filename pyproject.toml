@@ -7,6 +7,54 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+
+[project]
+name = "z3c.sqlalchemy"
+version = "3.1.dev0"
+description = "A SQLAlchemy wrapper for Zope"
+license = "ZPL-2.1"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Framework :: Zope",
+    "Framework :: Zope :: 3",
+    "Framework :: Zope :: 5",
+    "Framework :: Zope :: 6",
+    "Programming Language :: Python",
+    "Topic :: Database :: Front-Ends",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Andreas Jung",email = "info@zopyx.com"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "SQLAlchemy>=1.4",
+    "zope.sqlalchemy>=1.2.0",
+    "zope.component",
+    "zope.interface",
+    "zope.testing",
+    "zope.schema",
+]
+
+[project.optional-dependencies]
+test = ["zope.testing"]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/z3c.sqlalchemy"
+Issues = "https://github.com/zopefoundation/z3c.sqlalchemy/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/z3c.sqlalchemy/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["z3c.sqlalchemy"]
@@ -29,3 +77,6 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
